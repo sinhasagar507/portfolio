@@ -9,15 +9,21 @@ function P(x,y,r,c,o){return{x:x,y:y,r:r,c:c,o:!!o}}
 function disc(cx,cy,n,gap,r,c){var a=[];for(var i=0;i<n;i++){var q=gap*Math.sqrt(i+.5),t=i*2.39996;a.push(P(cx+q*Math.cos(t),cy+q*Math.sin(t),r,c))}return a}
 function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 
-function lane(k,y){var x=-.86+1.72*k,e=k<.5?ease(k/.36):ease((1-k)/.36);return[x,y*e]}
-
 /* Each project: a picture made of circles in a -1..1 space, and how it moves. */
 var W=[
-{name:'MindSpark Forge',desc:'A pipeline that only checks the parts you changed.',page:'forge',text:[['Change',-.86,.29],['Checks',.02,.8],['Deploy',.86,.29]],
- make:function(){var a=disc(-.86,0,19,.034,.022,NAVY).concat(disc(.86,0,19,.034,.022,NAVY)),L=[-.55,0,.55];
-  L.forEach(function(y,l){for(var i=1;i<30;i++){var p=lane(i/30,y);a.push(P(p[0],p[1],.011,l===1?PALE:CYAN))}a.push.apply(a,disc(0,y,12,.032,.021,l===1?PALE:BLUE))});
-  a.run=a.length;for(var i=0;i<20;i++)a.push(P(0,0,.03,TEAL));return a},
- tick:function(a,t){for(var i=a.run;i<a.length;i++){var j=i-a.run,k=((t*.16+j/20)%1),p=lane(k,j%2?-.55:.55);a[i].x=p[0];a[i].y=p[1];a[i].fade=Math.min(1,k*8,(1-k)*8)}}},
+{name:'MindSpark Forge',desc:'Secure sign-in where a parent approves each student, and the design for its AI coaches.',page:'forge',text:[['Student',-.84,.36],['Parent',.84,.36]],
+ make:function(){ /* A lock that opens once the student signs in and the parent approves */
+  var a=[],i,r,c;for(r=0;r<6;r++)for(c=0;c<8;c++){if((c===3||c===4)&&(r===2||r===3))continue;a.push(P((c-3.5)*.115,.0+r*.115,.045,BLUE))}
+  a.sh=a.length;for(i=0;i<27;i++){var s=i/26*1.5,x,y;if(s<.35){x=-.29;y=-.1-s}else if(s>1.15){x=.29;y=-.1-(1.5-s)}else{var q=Math.PI*(s-.35)/.8;x=-.29*Math.cos(q);y=-.45-.29*Math.sin(q)}var p=P(x,y,.034,NAVY);p.by=y;a.push(p)}
+  a.push.apply(a,disc(-.84,.1,19,.036,.024,NAVY).concat(disc(.84,.1,19,.036,.024,CYAN)));
+  a.go=a.length;for(i=0;i<12;i++)a.push(P(0,0,.03,TEAL));return a},
+ tick:function(a,t){var k=Math.max(0,t-1)%7,open=ease((k-3.3)/.5)*(1-ease((k-6.3)/.5)),i;
+  for(i=0;i<a.sh;i++)a[i].c=open>.5?TEAL:BLUE;
+  for(i=a.sh;i<a.sh+27;i++)a[i].y=a[i].by-.17*open;
+  for(i=a.go;i<a.length;i++){var j=i-a.go,side=j<6?-1:1,e=ease((k-(j<6?.3:1.8)-(j%6)*.1)/.9);a[i].x=side*(.84-.5*e);a[i].y=.1+.18*e;a[i].fade=Math.min(1,e*8,(1-e)*8)}}},
+{name:'Mortgage Document Intelligence',desc:'Five AI agents review synthetic loan files. A person has the last word.',page:'mortgage',
+ make:function(){var a=[],miss={9:1,23:1,38:1,52:1,61:1,77:1};for(var i=0;i<80;i++)a.push(P(-.72+(i%10)*.16,-.56+Math.floor(i/10)*.16,.056,miss[i]?BLUE:[NAVY,BLUE,CYAN][(i*7)%3],miss[i]));return a},
+ tick:function(a,t){var w=(t*.55)%2.2;for(var i=0;i<80;i++){var d=(i%10)/10+Math.floor(i/10)/16;a[i].r=.056+.016*Math.max(0,1-Math.abs(w-d)*5)}}},
 {name:'Distributed Banking System',desc:'Transfers that finish completely or do not happen.',page:'banking',text:[['Account A',-.62,.62],['Account B',.62,.62]],
  make:function(){var a=disc(-.62,0,62,.052,.027,NAVY).concat(disc(.62,0,62,.052,.027,TEAL));
   a.hop=a.length;for(var i=0;i<14;i++)a.push(P(-.62,0,.036,CYAN));return a},
@@ -36,9 +42,6 @@ var W=[
   a.tip=[0,0];return a},
  tick:function(a,t){var s=t/1.25,n=Math.floor(s)%4,k=ease((s%1)*1.8),f=a.at4[(n+3)%4],g=a.at4[n],x=f[0]+(g[0]-f[0])*k,y=f[1]+(g[1]-f[1])*k;
   a.tip=[x,y];for(var i=0;i<4;i++){var p=a[a.b+i],hit=i<n||(i===n&&k>.96);p.c=hit?TEAL:PALE;p.r=i===n&&k>.96?.1:.085}}},
-{name:'Mortgage Document Intelligence',desc:'Found 74 of 80 errors planted in synthetic loan files.',page:'mortgage',
- make:function(){var a=[],miss={9:1,23:1,38:1,52:1,61:1,77:1};for(var i=0;i<80;i++)a.push(P(-.72+(i%10)*.16,-.56+Math.floor(i/10)*.16,.056,miss[i]?BLUE:[NAVY,BLUE,CYAN][(i*7)%3],miss[i]));return a},
- tick:function(a,t){var w=(t*.55)%2.2;for(var i=0;i<80;i++){var d=(i%10)/10+Math.floor(i/10)/16;a[i].r=.056+.016*Math.max(0,1-Math.abs(w-d)*5)}}},
 {name:'Urban Mobility Insights',desc:'312.8 million New York taxi trips, cleaned and modelled.',page:'mobility',
  make:function(){ /* Manhattan: avenues and streets, with Central Park left open */
   var a=[],b=.5,cs=Math.cos(b),sn=Math.sin(b),shape=[[-.13,1],[.06,.96],[.2,.72],[.24,.4],[.2,.1],[.2,-.3],[.12,-.58],[.05,-.98],[-.08,-1],[-.1,-.6],[-.24,-.2],[-.27,.3],[-.25,.7]];

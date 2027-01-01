@@ -26,7 +26,7 @@
     <canvas id="c" role="img" aria-label="Circles that gather into a picture of each project"></canvas>
     <div class="cap late" style="--d:2.6s">
       <h2><span id="name">MindSpark Forge</span><span class="caret" aria-hidden="true"></span></h2>
-      <p><span id="desc">A pipeline that only checks the parts you changed.</span> <a id="link" href="forge.html">Case study</a></p>
+      <p><span id="desc">Secure sign-in where a parent approves each student, and the design for its AI coaches.</span> <a id="link" href="forge.html">Case study</a></p>
       <div class="pick" id="pick" role="group" aria-label="Choose a project"><button type="button" id="pause">Pause</button></div>
     </div>
   </div>
@@ -47,17 +47,22 @@
 <section class="work" id="work">
   <h2 class="f">Projects</h2>
   <div class="feats">
-  <article class="f"><h3>MindSpark Forge</h3><p>A platform for student innovation competitions. I built sign-in, parent-approved onboarding, organizer screens and a pipeline that only checks what changed.</p><p class="stack">React, Python, AWS, GitHub Actions</p><p class="links"><a href="forge.html">Read the case study</a></p></article>
+  <article class="f lead4"><h3>MindSpark Forge</h3>
+    <div><p>A platform for student innovation competitions, where I work now.</p>
+    <dl><dt>Sign-in and approval</dt><dd>I built branded sign-in, role-based onboarding and single-use consent links. A student gets in only after a parent approves, and conflicting account updates are refused.</dd>
+    <dt>AI coaches</dt><dd>I helped design the guided coaches: server-side conversation history, moderation, usage limits and checks on every response. Teammates built them.</dd>
+    <dt>Ask Ari</dt><dd>I developed the feature that recommends relevant classmates for study groups and writes an agenda for the meeting.</dd></dl>
+    <p class="stack">React, Python, AWS, Cognito, DynamoDB</p><p class="links"><a href="forge.html">Read the case study</a></p></div></article>
+  <article class="f"><h3>Mortgage Document Intelligence</h3><p>A LangGraph supervisor and five AI agents review a loan file and write a recommendation with sources. A person can question or override it. In synthetic files, it found 74 of 80 planted errors.</p><p class="stack">Python, LangGraph, FastAPI, React, PostgreSQL</p><p class="links"><a href="mortgage.html">Read the case study</a></p></article>
   <article class="f"><h3>Distributed Banking System</h3><p>I hardened a team-built backend so two withdrawals can never overdraw one balance. In our load test, adding a second API server cut p95 latency from 295.9 ms to 24.6 ms.</p><p class="stack">Go, MongoDB, Docker Compose, Nginx</p><p class="links"><a href="banking.html">Read the case study</a><a href="https://github.com/sinhasagar507/distributed-banking-system">View the code</a></p></article>
-  <article class="f"><h3>One Million Checkboxes</h3><p>A million checkboxes that every visitor shares. Each tick is saved in Redis and sent live to every open browser.</p><p class="stack">Node.js, Express, Socket.IO, Redis, Google sign-in</p><p class="links"><a href="https://one-million-checkboxes-0zzk.onrender.com">Open the live site</a><a href="https://github.com/sinhasagar507/one-million-checkboxes">View the code</a></p></article>
   <article class="f"><h3>Computer-Use Automation Agent</h3><p>A model works out a task in an old banking screen once. The saved steps then run in 3 to 5 seconds, with no model call.</p><p class="stack">Python, Playwright, Pydantic, Typer</p><p class="links"><a href="automation.html">Read the case study</a><a href="https://github.com/sinhasagar507/computer-use-automation">View the code</a></p></article>
+  <article class="f"><h3>One Million Checkboxes</h3><p>A million checkboxes that every visitor shares. Each tick is saved in Redis and sent live to every open browser.</p><p class="stack">Node.js, Express, Socket.IO, Redis, Google sign-in</p><p class="links"><a href="https://one-million-checkboxes-0zzk.onrender.com">Open the live site</a><a href="https://github.com/sinhasagar507/one-million-checkboxes">View the code</a></p></article>
   </div>
 
   <h3 class="sub f">More projects</h3>
   <ul class="more">
     <li class="f"><h4>Rental Platform</h4><p>Listings, visit scheduling and leases, with an admin dashboard. React, Node.js and MongoDB.</p><p class="links"><a href="https://rental-platform-wheat.vercel.app">Live site</a><a href="https://github.com/sinhasagar507/rental-platform">Code</a></p></li>
     <li class="f"><h4>Book My Ticket</h4><p>A booking backend where row locks stop two buyers from getting the same seat.</p><p class="links"><a href="booking.html">Case study</a><a href="https://github.com/sinhasagar507/web-projects/tree/main/completed/book-my-ticket">Code</a></p></li>
-    <li class="f"><h4>Mortgage Document Intelligence</h4><p>Reads synthetic loan files and shows where each value came from. Found 74 of 80 planted errors.</p><p class="links"><a href="mortgage.html">Case study</a></p></li>
     <li class="f"><h4>Urban Mobility Insights</h4><p>Fixed a faulty key that was deleting valid New York taxi trips, and restored 174.9 million of them.</p><p class="links"><a href="mobility.html">Case study</a><a href="https://github.com/sinhasagar507/taxi-fare-prediction">Code</a></p></li>
     <li class="f"><h4>Reasoning in Diffusion LLMs</h4><p>Maths accuracy on GSM8K rose from 34.3% to 75.3% when the model took 256 steps instead of 32.</p><p class="links"><a href="diffusion.html">Case study</a><a href="https://github.com/sinhasagar507/Reasoning-Capabilities-in-Diffusion-LLMs/tree/feature/sagar-sinha">Code</a></p></li>
   </ul>
@@ -66,7 +71,7 @@
 <section class="exp" id="experience"><div class="in">
   <div class="side f"><h2>Experience</h2><p>A bigger circle means a longer stay.</p></div>
   <ol>
-    <li class="f" style="--m:10;--c:var(--teal)"><h3>AWS Cloud Developer Intern</h3><p class="at">MindSparked, March 2026 to present</p><p>Role-based onboarding, organizer screens and keyless AWS deployments for Forge. Developed Ask Ari, which suggests relevant classmates for study groups.</p></li>
+    <li class="f" style="--m:10;--c:var(--teal)"><h3>AWS Cloud Developer Intern</h3><p class="at">MindSparked, March 2026 to present</p><p>Secure sign-in and parent approval for Forge, plus the design of its AI coaches. Developed Ask Ari, which suggests relevant classmates for study groups.</p></li>
     <li class="f" style="--m:4;--c:var(--cyan)"><h3>Software Engineering Externship, AI/ML</h3><p class="at">Extern, September to December 2025</p><p>A mortgage document assistant that cites its sources, averaging 1.93 seconds per query on a 38-question benchmark.</p></li>
     <li class="f" style="--m:18;--c:var(--blue)"><h3>Data Analyst</h3><p class="at">Arizona State University, July 2024 to December 2025</p><p>Standardized more than 50,000 records from five systems and blocked reports whenever the totals disagreed.</p></li>
     <li class="f" style="--m:4;--c:var(--navy)"><h3>Data Science Researcher, ML</h3><p class="at">Accredian, April to July 2023</p><p>Split large data scripts into modules, traced platform issues and updated the NLP and machine learning courses.</p></li>

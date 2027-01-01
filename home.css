@@ -83,6 +83,12 @@ ul,ol{list-style:none;margin:0;padding:0}
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,8vh,76px) clamp(36px,7vw,104px);margin-top:clamp(32px,6vh,56px)}
 .feats h3{margin:0;font-size:clamp(1.5rem,2.2vw,1.85rem);line-height:1.25;font-weight:700;letter-spacing:-.02em}
 .feats h3+p{margin-top:12px}
+.lead4{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px clamp(28px,5vw,72px);padding:clamp(26px,4vw,52px);background:#eaf8f8;border-radius:6px}
+.feats .lead4 h3{font-size:clamp(1.9rem,3vw,2.5rem);line-height:1.15}
+.lead4 div>p:first-child{font-size:1.1875rem}
+.lead4 dl{margin:0}
+.lead4 dt{margin-top:18px;font-weight:700}
+.lead4 dd{margin:2px 0 0}
 .stack{margin:12px 0 6px;color:var(--soft);font-size:16px}
 .sub{font-size:1.6rem;font-weight:700;letter-spacing:-.015em;margin:clamp(70px,12vh,120px) 0 14px}
 .more li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(170px,2fr);gap:4px 32px;align-items:baseline;padding:16px 0;border-top:1px solid #d3dde6}
@@ -126,7 +132,7 @@ footer :focus-visible{outline-color:#fff}
 .foot nav{padding:0;flex-wrap:wrap;gap:0 24px;justify-content:flex-start}
 
 @media(max-width:859px){
-  .feats,.exp .in,.two,.touch{grid-template-columns:minmax(0,1fr)}
+  .feats,.lead4,.exp .in,.two,.touch{grid-template-columns:minmax(0,1fr)}
   .touch canvas{width:100%;margin:0;height:290px}
   .more li{grid-template-columns:minmax(0,1fr)}
   .exp .in{row-gap:36px}
