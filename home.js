@@ -13,16 +13,11 @@ function lane(k,y){var x=-.86+1.72*k,e=k<.5?ease(k/.36):ease((1-k)/.36);return[x
 
 /* Each project: a picture made of circles in a -1..1 space, and how it moves. */
 var W=[
-{name:'Urban Mobility Insights',desc:'312.8 million New York taxi trips, cleaned and modelled.',page:'mobility',
- make:function(){ /* Manhattan: avenues and streets, with Central Park left open */
-  var a=[],b=.5,cs=Math.cos(b),sn=Math.sin(b),shape=[[-.13,1],[.06,.96],[.2,.72],[.24,.4],[.2,.1],[.2,-.3],[.12,-.58],[.05,-.98],[-.08,-1],[-.1,-.6],[-.24,-.2],[-.27,.3],[-.25,.7]];
-  var wide=1.62,road=[];function at(u,v){return[u*wide*cs-v*sn*.95,u*wide*sn*.8+v*cs*1.05]}
-  for(var r=0;r<31;r++)for(var q=0;q<7;q++){var u=-.255+q*.083,v=-.98+r*.0655;if(!inside(shape,u,v))continue;
-    var d=road[q]||(road[q]=[v,v]);d[1]=v;if(u>-.12&&u<.06&&v>-.42&&v<.0)continue;var z=at(u,v);a.push(P(z[0],z[1],.021,q%3?BLUE:NAVY))}
-  a.cab=a.length;for(var i=0;i<16;i++){var p=P(0,0,.036,i%2?TEAL:CYAN);p.q=[1,5,4,1,5,2][i%6];p.s=rnd();p.v=(i%2?1:-1)*(.05+rnd()*.05);a.push(p)}
-  a.pos=function(p,t){var k=((p.s+t*p.v)%1+1)%1,d=road[p.q],lo=d[0],hi=d[1];if(p.q===2||p.q===4){lo=p.q===2?.05:lo}var z=at(-.255+p.q*.083,lo+(hi-lo)*k);p.x=z[0];p.y=z[1];p.fade=Math.min(1,k*9,(1-k)*9)};
-  return a},
- tick:function(a,t){for(var i=a.cab;i<a.length;i++)a.pos(a[i],t)}},
+{name:'MindSpark Forge',desc:'A pipeline that only checks the parts you changed.',page:'forge',text:[['Change',-.86,.29],['Checks',.02,.8],['Deploy',.86,.29]],
+ make:function(){var a=disc(-.86,0,19,.034,.022,NAVY).concat(disc(.86,0,19,.034,.022,NAVY)),L=[-.55,0,.55];
+  L.forEach(function(y,l){for(var i=1;i<30;i++){var p=lane(i/30,y);a.push(P(p[0],p[1],.011,l===1?PALE:CYAN))}a.push.apply(a,disc(0,y,12,.032,.021,l===1?PALE:BLUE))});
+  a.run=a.length;for(var i=0;i<20;i++)a.push(P(0,0,.03,TEAL));return a},
+ tick:function(a,t){for(var i=a.run;i<a.length;i++){var j=i-a.run,k=((t*.16+j/20)%1),p=lane(k,j%2?-.55:.55);a[i].x=p[0];a[i].y=p[1];a[i].fade=Math.min(1,k*8,(1-k)*8)}}},
 {name:'Distributed Banking System',desc:'Transfers that finish completely or do not happen.',page:'banking',text:[['Account A',-.62,.62],['Account B',.62,.62]],
  make:function(){var a=disc(-.62,0,62,.052,.027,NAVY).concat(disc(.62,0,62,.052,.027,TEAL));
   a.hop=a.length;for(var i=0;i<14;i++)a.push(P(-.62,0,.036,CYAN));return a},
@@ -33,11 +28,6 @@ var W=[
   a.s0=a.length;for(var r=0;r<9;r++)for(var c=0;c<13;c++){if(c===3||c===9)continue;var x=(c-6)*(.122+r*.004),sold=rnd()<.42;a.push(P(x,-.46+r*.142+x*x*.12,.046,sold?BLUE:PALE))}
   a.free=[];for(i=a.s0;i<a.length;i++)if(a[i].c===PALE)a.free.push(i);return a},
  tick:function(a,t){var n=Math.floor(t/1.3),k=(t%1.3)/1.3;a.free.forEach(function(i){a[i].c=PALE;a[i].r=.046});for(var m=0;m<5;m++){var g=a[a.free[((n-m)*17%a.free.length+a.free.length)%a.free.length]];g.c=TEAL;if(!m)g.r=.046+.03*Math.sin(k*Math.PI)}}},
-{name:'MindSpark Forge',desc:'A pipeline that only checks the parts you changed.',page:'forge',text:[['Change',-.86,.29],['Checks',.02,.8],['Deploy',.86,.29]],
- make:function(){var a=disc(-.86,0,19,.034,.022,NAVY).concat(disc(.86,0,19,.034,.022,NAVY)),L=[-.55,0,.55];
-  L.forEach(function(y,l){for(var i=1;i<30;i++){var p=lane(i/30,y);a.push(P(p[0],p[1],.011,l===1?PALE:CYAN))}a.push.apply(a,disc(0,y,12,.032,.021,l===1?PALE:BLUE))});
-  a.run=a.length;for(var i=0;i<20;i++)a.push(P(0,0,.03,TEAL));return a},
- tick:function(a,t){for(var i=a.run;i<a.length;i++){var j=i-a.run,k=((t*.16+j/20)%1),p=lane(k,j%2?-.55:.55);a[i].x=p[0];a[i].y=p[1];a[i].fade=Math.min(1,k*8,(1-k)*8)}}},
 {name:'Computer-Use Automation Agent',desc:'Learns a browser task once, then repeats it without a model.',page:'automation',
  make:function(){var a=[],i,x0=-.86,x1=.86,y0=-.66,y1=.66;for(i=0;i<34;i++){var x=x0+(x1-x0)*i/33;a.push(P(x,y0,.017,NAVY),P(x,y1,.017,NAVY));if(i%2)a.push(P(x,y0+.2,.011,BLUE))}
   for(i=1;i<24;i++){var y=y0+(y1-y0)*i/24;a.push(P(x0,y,.017,NAVY),P(x1,y,.017,NAVY))}
@@ -48,7 +38,17 @@ var W=[
   a.tip=[x,y];for(var i=0;i<4;i++){var p=a[a.b+i],hit=i<n||(i===n&&k>.96);p.c=hit?TEAL:PALE;p.r=i===n&&k>.96?.1:.085}}},
 {name:'Mortgage Document Intelligence',desc:'Found 74 of 80 errors planted in synthetic loan files.',page:'mortgage',
  make:function(){var a=[],miss={9:1,23:1,38:1,52:1,61:1,77:1};for(var i=0;i<80;i++)a.push(P(-.72+(i%10)*.16,-.56+Math.floor(i/10)*.16,.056,miss[i]?BLUE:[NAVY,BLUE,CYAN][(i*7)%3],miss[i]));return a},
- tick:function(a,t){var w=(t*.55)%2.2;for(var i=0;i<80;i++){var d=(i%10)/10+Math.floor(i/10)/16;a[i].r=.056+.016*Math.max(0,1-Math.abs(w-d)*5)}}}
+ tick:function(a,t){var w=(t*.55)%2.2;for(var i=0;i<80;i++){var d=(i%10)/10+Math.floor(i/10)/16;a[i].r=.056+.016*Math.max(0,1-Math.abs(w-d)*5)}}},
+{name:'Urban Mobility Insights',desc:'312.8 million New York taxi trips, cleaned and modelled.',page:'mobility',
+ make:function(){ /* Manhattan: avenues and streets, with Central Park left open */
+  var a=[],b=.5,cs=Math.cos(b),sn=Math.sin(b),shape=[[-.13,1],[.06,.96],[.2,.72],[.24,.4],[.2,.1],[.2,-.3],[.12,-.58],[.05,-.98],[-.08,-1],[-.1,-.6],[-.24,-.2],[-.27,.3],[-.25,.7]];
+  var wide=1.62,road=[];function at(u,v){return[u*wide*cs-v*sn*.95,u*wide*sn*.8+v*cs*1.05]}
+  for(var r=0;r<31;r++)for(var q=0;q<7;q++){var u=-.255+q*.083,v=-.98+r*.0655;if(!inside(shape,u,v))continue;
+    var d=road[q]||(road[q]=[v,v]);d[1]=v;if(u>-.12&&u<.06&&v>-.42&&v<.0)continue;var z=at(u,v);a.push(P(z[0],z[1],.021,q%3?BLUE:NAVY))}
+  a.cab=a.length;for(var i=0;i<16;i++){var p=P(0,0,.036,i%2?TEAL:CYAN);p.q=[1,5,4,1,5,2][i%6];p.s=rnd();p.v=(i%2?1:-1)*(.05+rnd()*.05);a.push(p)}
+  a.pos=function(p,t){var k=((p.s+t*p.v)%1+1)%1,d=road[p.q],lo=d[0],hi=d[1];if(p.q===2||p.q===4){lo=p.q===2?.05:lo}var z=at(-.255+p.q*.083,lo+(hi-lo)*k);p.x=z[0];p.y=z[1];p.fade=Math.min(1,k*9,(1-k)*9)};
+  return a},
+ tick:function(a,t){for(var i=a.cab;i<a.length;i++)a.pos(a[i],t)}}
 ];
 
 var cv=$('#c'),cx=cv.getContext('2d'),w=0,h=0,S=1,D=[],cur=-1,pts=[],began=0,clock=0,last=0,seen=true,stopped=calm.matches,mouse=null,HOLD=7.5,OPEN=2.9;
