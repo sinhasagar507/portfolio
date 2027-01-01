@@ -111,14 +111,6 @@ ul,ol{list-style:none;margin:0;padding:0}
 .diff del{background:#eef1f5;color:#5a6472;text-decoration:line-through}
 .diff ins{background:var(--teal);color:#0b2b3c}
 
-/* Writing: three columns on blue */
-.notes{background:#dceafa}
-.notes .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,60px)}
-.notes h2{grid-column:1/-1}
-.notes a{text-decoration:none;display:block;padding-top:20px;border-top:3px solid var(--navy)}
-.notes h3{font-size:1.3rem;line-height:1.35;font-weight:700;margin:0 0 8px}
-.notes a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
-
 /* Contact and footer */
 footer{background:var(--navy);color:#fff;padding:0 var(--gut)}
 footer :focus-visible{outline-color:#fff}
@@ -134,7 +126,7 @@ footer :focus-visible{outline-color:#fff}
 .foot nav{padding:0;flex-wrap:wrap;gap:0 24px;justify-content:flex-start}
 
 @media(max-width:859px){
-  .feats,.exp .in,.two,.notes .in,.touch{grid-template-columns:minmax(0,1fr)}
+  .feats,.exp .in,.two,.touch{grid-template-columns:minmax(0,1fr)}
   .touch canvas{width:100%;margin:0;height:290px}
   .more li{grid-template-columns:minmax(0,1fr)}
   .exp .in{row-gap:36px}
